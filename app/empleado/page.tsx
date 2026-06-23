@@ -3,18 +3,18 @@ import { useState } from "react";
 import Link from "next/link";
 
 const historial = [
-  { rest: "El Rincón del Sabor", fecha: "Hoy 13:42", monto: "-$8.500", emoji: "🍲" },
-  { rest: "Café Bistró Central", fecha: "Ayer 13:15", monto: "-$4.200", emoji: "☕" },
-  { rest: "Sushi Express", fecha: "Mar 13:30", monto: "-$12.000", emoji: "🍱" },
-  { rest: "La Parrilla Grande", fecha: "Lun 13:05", monto: "-$9.800", emoji: "🥩" },
-  { rest: "Pizza Napoli", fecha: "Vie 12:58", monto: "-$7.500", emoji: "🍕" },
+  { rest: "El Rincón del Sabor", fecha: "Hoy 13:42", monto: "-$8.500" },
+  { rest: "Café Bistró Central", fecha: "Ayer 13:15", monto: "-$4.200" },
+  { rest: "Sushi Express", fecha: "Mar 13:30", monto: "-$12.000" },
+  { rest: "La Parrilla Grande", fecha: "Lun 13:05", monto: "-$9.800" },
+  { rest: "Pizza Napoli", fecha: "Vie 12:58", monto: "-$7.500" },
 ];
 
 const restaurantes = [
-  { nombre: "El Rincón del Sabor", cat: "Menú ejecutivo", dist: "150m", emoji: "🍲", abierto: true },
-  { nombre: "Café Bistró Central", cat: "Cafetería", dist: "280m", emoji: "☕", abierto: true },
-  { nombre: "Sushi Express", cat: "Oriental", dist: "420m", emoji: "🍱", abierto: true },
-  { nombre: "Pizza Napoli", cat: "Italiana", dist: "600m", emoji: "🍕", abierto: false },
+  { nombre: "El Rincón del Sabor", cat: "Menú ejecutivo", dist: "150m", abierto: true },
+  { nombre: "Café Bistró Central", cat: "Cafetería", dist: "280m", abierto: true },
+  { nombre: "Sushi Express", cat: "Oriental", dist: "420m", abierto: true },
+  { nombre: "Pizza Napoli", cat: "Italiana", dist: "600m", abierto: false },
 ];
 
 function QRCode() {
@@ -127,7 +127,7 @@ export default function EmpleadoPage() {
           <div className="space-y-2">
             {restaurantes.map((r) => (
               <div key={r.nombre} className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex items-center gap-4">
-                <span className="text-3xl">{r.emoji}</span>
+                <div className="w-10 h-10 bg-slate-100 rounded-xl flex items-center justify-center text-slate-600 font-bold text-sm flex-shrink-0">{r.nombre[0]}</div>
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
                     <p className="text-sm font-semibold text-slate-900">{r.nombre}</p>
@@ -154,7 +154,7 @@ export default function EmpleadoPage() {
             <div className="divide-y divide-slate-50">
               {historial.map((h) => (
                 <div key={h.fecha} className="flex items-center gap-4 px-5 py-3.5">
-                  <span className="text-2xl">{h.emoji}</span>
+                  <div className="w-8 h-8 bg-slate-100 rounded-lg flex items-center justify-center text-slate-600 font-bold text-xs flex-shrink-0">{h.rest[0]}</div>
                   <div className="flex-1">
                     <p className="text-sm font-medium text-slate-900">{h.rest}</p>
                     <p className="text-xs text-slate-400">{h.fecha}</p>

@@ -46,14 +46,14 @@ export default function AdminDashboard() {
       {/* Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         {[
-          { label: "Empresas activas", value: "24", delta: "+2 este mes", color: "bg-blue-500", icon: "🏢" },
-          { label: "Empleados activos", value: "847", delta: "+34 este mes", color: "bg-violet-500", icon: "👥" },
-          { label: "Restaurantes", value: "38", delta: "+3 este mes", color: "bg-orange-500", icon: "🍽️" },
-          { label: "Comisión acumulada", value: "$360K", delta: "+26% vs mayo", color: "bg-emerald-500", icon: "💰" },
+          { label: "Empresas activas", value: "24", delta: "+2 este mes", color: "bg-blue-500", dot: "bg-blue-100" },
+          { label: "Empleados activos", value: "847", delta: "+34 este mes", color: "bg-violet-500", dot: "bg-violet-100" },
+          { label: "Restaurantes", value: "38", delta: "+3 este mes", color: "bg-orange-500", dot: "bg-orange-100" },
+          { label: "Comisión acumulada", value: "$360K", delta: "+26% vs mayo", color: "bg-emerald-500", dot: "bg-emerald-100" },
         ].map((s) => (
           <div key={s.label} className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-2xl">{s.icon}</span>
+              <div className={`w-8 h-8 ${s.dot} rounded-lg`} />
               <span className={`${s.color} text-white text-xs font-semibold px-2 py-0.5 rounded-full`}>↑</span>
             </div>
             <p className="text-2xl font-bold text-slate-900">{s.value}</p>

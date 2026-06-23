@@ -91,12 +91,12 @@ export default function LoginPage() {
 
         <div className="relative space-y-4">
           {[
-            { n: "12 empresas afiliadas", i: "🏢" },
-            { n: "847 empleados activos", i: "👥" },
-            { n: "$2.4M en beneficios este mes", i: "💰" },
+            { n: "12 empresas afiliadas" },
+            { n: "847 empleados activos" },
+            { n: "$2.4M en beneficios este mes" },
           ].map((s) => (
             <div key={s.n} className="flex items-center gap-3 text-slate-300">
-              <span className="text-xl">{s.i}</span>
+              <div className="w-1.5 h-1.5 bg-emerald-400 rounded-full flex-shrink-0" />
               <span className="text-sm">{s.n}</span>
             </div>
           ))}

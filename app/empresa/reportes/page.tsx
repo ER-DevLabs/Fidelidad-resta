@@ -54,10 +54,10 @@ export default function EmpresaReportesPage() {
           <h3 className="font-semibold text-slate-900">Detalle Mayo 2026</h3>
           <div className="flex items-center gap-2">
             <button className="flex items-center gap-1.5 text-xs font-medium text-slate-600 px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-700 rounded-lg transition-colors">
-              📄 Descargar PDF
+              Descargar PDF
             </button>
             <button className="flex items-center gap-1.5 text-xs font-medium text-slate-600 px-3 py-1.5 bg-green-50 hover:bg-green-100 text-green-700 rounded-lg transition-colors">
-              📊 Descargar Excel
+              Descargar Excel
             </button>
           </div>
         </div>

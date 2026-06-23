@@ -1,15 +1,26 @@
 "use client";
 import { useState } from "react";
 
+const catColors: Record<string, string> = {
+  "Menú ejecutivo": "bg-emerald-100 text-emerald-700",
+  "Cafetería": "bg-amber-100 text-amber-700",
+  "Oriental": "bg-red-100 text-red-700",
+  "Parrilla / Carnes": "bg-orange-100 text-orange-700",
+  "Italiana": "bg-green-100 text-green-700",
+  "Comida rápida": "bg-blue-100 text-blue-700",
+  "Peruana": "bg-yellow-100 text-yellow-700",
+  "Saludable": "bg-teal-100 text-teal-700",
+};
+
 const restaurantes = [
-  { id: 1, nombre: "El Rincón del Sabor", cat: "Menú ejecutivo", dir: "Av. Providencia 1234", txn: 142, total: "$2.130.000", estado: "activo", emoji: "🍲" },
-  { id: 2, nombre: "Café Bistró Central", cat: "Cafetería", dir: "Calle Merced 456", txn: 98, total: "$980.000", estado: "activo", emoji: "☕" },
-  { id: 3, nombre: "Sushi Express", cat: "Oriental", dir: "Av. Apoquindo 789", txn: 76, total: "$1.520.000", estado: "activo", emoji: "🍱" },
-  { id: 4, nombre: "La Parrilla Grande", cat: "Parrilla / Carnes", dir: "San Martín 321", txn: 64, total: "$1.280.000", estado: "activo", emoji: "🥩" },
-  { id: 5, nombre: "Pizza Napoli", cat: "Italiana", dir: "Av. Las Condes 555", txn: 51, total: "$765.000", estado: "activo", emoji: "🍕" },
-  { id: 6, nombre: "Menú Rápido Sta. Rosa", cat: "Comida rápida", dir: "Sta. Rosa 890", txn: 44, total: "$440.000", estado: "activo", emoji: "🥙" },
-  { id: 7, nombre: "Sazón Peruano", cat: "Peruana", dir: "Manuel Montt 234", txn: 38, total: "$760.000", estado: "activo", emoji: "🫔" },
-  { id: 8, nombre: "Ensaladas Verdes", cat: "Saludable", dir: "Av. Italia 120", txn: 29, total: "$348.000", estado: "pendiente", emoji: "🥗" },
+  { id: 1, nombre: "El Rincón del Sabor", cat: "Menú ejecutivo", dir: "Av. Providencia 1234", txn: 142, total: "$2.130.000", estado: "activo" },
+  { id: 2, nombre: "Café Bistró Central", cat: "Cafetería", dir: "Calle Merced 456", txn: 98, total: "$980.000", estado: "activo" },
+  { id: 3, nombre: "Sushi Express", cat: "Oriental", dir: "Av. Apoquindo 789", txn: 76, total: "$1.520.000", estado: "activo" },
+  { id: 4, nombre: "La Parrilla Grande", cat: "Parrilla / Carnes", dir: "San Martín 321", txn: 64, total: "$1.280.000", estado: "activo" },
+  { id: 5, nombre: "Pizza Napoli", cat: "Italiana", dir: "Av. Las Condes 555", txn: 51, total: "$765.000", estado: "activo" },
+  { id: 6, nombre: "Menú Rápido Sta. Rosa", cat: "Comida rápida", dir: "Sta. Rosa 890", txn: 44, total: "$440.000", estado: "activo" },
+  { id: 7, nombre: "Sazón Peruano", cat: "Peruana", dir: "Manuel Montt 234", txn: 38, total: "$760.000", estado: "activo" },
+  { id: 8, nombre: "Ensaladas Verdes", cat: "Saludable", dir: "Av. Italia 120", txn: 29, total: "$348.000", estado: "pendiente" },
 ];
 
 const categorias = ["Todas", "Menú ejecutivo", "Cafetería", "Oriental", "Parrilla / Carnes", "Italiana", "Comida rápida", "Saludable", "Peruana"];
@@ -67,8 +78,8 @@ export default function RestaurantesPage() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {filtered.map((r) => (
             <div key={r.id} className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-md transition-shadow group cursor-pointer">
-              <div className="h-24 bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center text-4xl group-hover:scale-110 transition-transform">
-                {r.emoji}
+              <div className={`h-24 flex items-center justify-center text-2xl font-bold ${catColors[r.cat] ?? "bg-slate-100 text-slate-600"}`}>
+                {r.nombre[0]}
               </div>
               <div className="p-4">
                 <div className="flex items-start justify-between mb-1">
@@ -105,7 +116,9 @@ export default function RestaurantesPage() {
                 <tr key={r.id} className="hover:bg-slate-50 transition-colors">
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
-                      <span className="text-2xl">{r.emoji}</span>
+                      <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold ${catColors[r.cat] ?? "bg-slate-100 text-slate-600"}`}>
+                        {r.nombre[0]}
+                      </div>
                       <span className="text-sm font-medium text-slate-900">{r.nombre}</span>
                     </div>
                   </td>
